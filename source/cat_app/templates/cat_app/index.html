@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кормление кота</title>
+    <link rel="stylesheet" href="{% static 'cat_app/styles.css' %}">
+</head>
+<body>
+<div class="page">
+    <div class="card welcome-card">
+        <h1>Привет! Давай заведём кота</h1>
+        <p>Назови своего питомца, чтобы начать игру.</p>
+        {% if error %}
+            <div class="alert">{{ error }}</div>
+        {% endif %}
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            <label for="name">Имя кота</label>
+            <input id="name" name="name" type="text" placeholder="Например, Мурзик" required>
+            <button type="submit">Завести кота</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

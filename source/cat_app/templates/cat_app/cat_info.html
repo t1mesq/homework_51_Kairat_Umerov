@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кот {{ cat.name }}</title>
+    <link rel="stylesheet" href="{% static 'cat_app/styles.css' %}">
+</head>
+<body>
+<div class="page">
+    <div class="card info-card">
+        <div class="header-row">
+            <div>
+                <h1>Кот {{ cat.name }}</h1>
+                <p>Возраст: {{ cat.age }}</p>
+            </div>
+            <img class="avatar" src="{% static avatar_url %}" alt="Аватар кота">
+        </div>
+
+        {% if cat.message %}
+            <div class="message">{{ cat.message }}</div>
+        {% endif %}
+
+        <div class="stats">
+            <div class="stat">
+                <span>Сытость</span>
+                <strong>{{ cat.satiety }}%</strong>
+            </div>
+            <div class="stat">
+                <span>Счастье</span>
+                <strong>{{ cat.happiness }}%</strong>
+            </div>
+            <div class="stat">
+                <span>Состояние</span>
+                <strong>{{ cat.sleeping|yesno:"Спит,Бодрствует" }}</strong>
+            </div>
+        </div>
+
+        <div class="actions">
+            <form method="post">
+                {% csrf_token %}
+                <button name="action" value="feed">Покормить</button>
+                <button name="action" value="play">Поиграть</button>
+                <button name="action" value="sleep">Пусть поспит</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
